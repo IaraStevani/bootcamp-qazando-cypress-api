@@ -1,0 +1,23 @@
+{
+  "name": "bootcamp-qazando-cypress-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IaraStevani/bootcamp-qazando-cypress-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/IaraStevani/bootcamp-qazando-cypress-api/issues"
+  },
+  "homepage": "https://github.com/IaraStevani/bootcamp-qazando-cypress-api#readme",
+  "dependencies": {
+    "cypress": "^15.6.0"
+  }
+}
