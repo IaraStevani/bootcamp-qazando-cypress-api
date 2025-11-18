@@ -1,48 +1,20 @@
 /// <reference types="cypress" />
 
 describe('Editar dispositivo', () => {
+
+    const body_cadastro = require('../fixtures/cadastrar_dispositivo-sucesso.json.json')
+    const body_edicao = require('../fixtures/editar_dispositivo-sucesso.json.json')
+
     it('Editar um dispositivo específico', () => {
 
         const dataAtual = new Date().toISOString().slice(0, 10)
-
-        const body_cadastro = {
-            "name": "Novo Dispositivo QAzando",
-            "data": {
-                "year": 2019,
-                "price": 1849.99,
-                "CPU model": "Intel Core i9",
-                "Hard disk size": "1 TB"
-            }
-        }
-
-        const body_edicao = {
-            "name": "Celular da QAZANDO - Edit",
-            "data": {
-                "year": 2019,
-                "price": 2049.99,
-                "CPU model": "Intel Core i9",
-                "Hard disk size": "1 TB",
-                "color": "silver",
-                "owner": "QAzando"
-            }
-        }
-
-        // requisição POST
+       
         cy.cadastrarDispositivo(body_cadastro)
             .then((response_post) => {
                 expect(response_post.status).equal(200)
                 expect(response_post.body.name).equal(body_cadastro.name)
 
-                // PUT
-                cy.request({
-                    method: 'PUT',
-                    url: `/objects/${response_post.body.id}`,
-                    failOnStatusCode: false,
-                    body: body_edicao
-                }).as('putDeviceResult')
-
-                // validações do PUT
-                cy.get('@putDeviceResult').then((response_put) => {
+                cy.editarDispositivo(response_post.body.id, body_edicao).then((response_put) => {
                     expect(response_put.status).equal(200)
                     expect(response_put.body).not.empty
 

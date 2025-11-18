@@ -36,6 +36,15 @@ Cypress.Commands.add('deletarDispositivo', (deviceId) => {
     }).then((response) => { return response })        
 })
 
+Cypress.Commands.add('editarDispositivo', (deviceId, body) => {
+    cy.request({
+        method: 'PUT',
+        url: `/objects/${deviceId}`,
+        failOnStatusCode: false,
+        body: body
+    }).then((response) => { return response })        
+})
+
 //
 //
 // -- This is a child command --

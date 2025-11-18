@@ -1,23 +1,17 @@
 /// <reference types="cypress" />
 
 describe('Deletar dispositivo', () => {
+
+    const body = require('../fixtures/cadastrar_dispositivo-sucesso.json.json');
+
     it('Deletar um dispositivo específico', () => {
-        const body = {
-            "name": "Novo Dispositivo QAzando",
-            "data": {
-                "year": 2019,
-                "price": 1849.99,
-                "CPU model": "Intel Core i9",
-                "Hard disk size": "1 TB"
-            }
-        };
         cy.cadastrarDispositivo(body).then((response_post) => {
             expect(response_post.status).equal(200);
             const id = response_post.body.id;
-                cy.deletarDispositivo(id).then((response_del) => {
-                    expect(response_del.status).equal(200);
-                    expect(response_del.body.message).equal(`Object with id = ${id} has been deleted.`);
-                });
+            cy.deletarDispositivo(id).then((response_del) => {
+                expect(response_del.status).equal(200);
+                expect(response_del.body.message).equal(`Object with id = ${id} has been deleted.`);
+            });
         });
     });
 

@@ -1,21 +1,14 @@
 /// <reference types="cypress" />
 
 describe('Cadastro de dispositivo', () => {
+
+    const payload_cadastro_dispositivo = require('../fixtures/cadastrar_dispositivo-sucesso.json.json')
+
     it('Cadastrar um dispositivo', () => {
 
         const dataAtual = new Date().toISOString().slice(0, 10)
 
-        const body = {
-            "name": "Novo Dispositivo QAzando",
-            "data": {
-                "year": 2019,
-                "price": 1849.99,
-                "CPU model": "Intel Core i9",
-                "Hard disk size": "1 TB"
-            }
-        }
-
-        cy.cadastrarDispositivo(body)
+        cy.cadastrarDispositivo(payload_cadastro_dispositivo)
             .then((response) => {
                 console.log(response)
                 expect(response.status).equal(200)
@@ -26,7 +19,7 @@ describe('Cadastro de dispositivo', () => {
 
                 expect(response.body.name).not.empty
                 expect(response.body.name).string
-                expect(response.body.name).equal(body.name)
+                expect(response.body.name).equal(payload_cadastro_dispositivo.name)
 
                 expect(response.body.createdAt).not.empty
                 expect(response.body.createdAt).string
